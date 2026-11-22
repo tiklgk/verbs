@@ -1185,6 +1185,193 @@ const APP_DATA = {
           }
         ]
       },
+      "g5_unit1_words": {
+        title: "Unit 1: Новые слова и словообразование",
+        type: "words",
+        rule: "1. <b>Look and Learn</b>: новые слова и устойчивые выражения раздела (<i>at the seaside, to sunbathe, to take part in, well-known</i>).<br>2. <b>Словообразование (упр. 51)</b>: профессии часто образуются с помощью суффиксов <b>-er</b> (<i>sing → singer, write → writer</i>), <b>-ist</b> (<i>art → artist, science → scientist</i>), <b>-ian</b> (<i>music → musician</i>).<br>3. <b>Конверсия (упр. 47)</b>: слова <i>visit, hope, taste, wish, play</i> могут быть и существительным, и глаголом.",
+        items: [
+          { v1: "vegetables", ipa: "[ˈvedʒtəblz]", tr: "овощи", syn: ["овощи"] },
+          { v1: "fruit", ipa: "[fruːt]", tr: "фрукты", syn: ["фрукты", "фрукт"] },
+          { v1: "to sunbathe", ipa: "[ˈsʌnbeɪð]", tr: "загорать", syn: ["загорать", "позагорать"] },
+          { v1: "at the seaside", ipa: "[æt ðə ˈsiːsaɪd]", tr: "на побережье, у моря", syn: ["на побережье", "у моря", "на море"] },
+          { v1: "artist", ipa: "[ˈɑːtɪst]", tr: "художник", syn: ["художник", "художница"] },
+          { v1: "portrait", ipa: "[ˈpɔːtrət]", tr: "портрет", syn: ["портрет"] },
+          { v1: "musician", ipa: "[mjuˈzɪʃn]", tr: "музыкант", syn: ["музыкант"] },
+          { v1: "well-known", ipa: "[ˌwel ˈnəʊn]", tr: "известный, знаменитый", syn: ["известный", "знаменитый"] },
+          { v1: "famous", ipa: "[ˈfeɪməs]", tr: "знаменитый, известный", syn: ["знаменитый", "известный"] },
+          { v1: "to take part in", ipa: "[teɪk pɑːt ɪn]", tr: "принимать участие в", syn: ["принимать участие", "участвовать"] },
+          { v1: "writer", ipa: "[ˈraɪtə]", tr: "писатель", syn: ["писатель", "писательница"] },
+          { v1: "poet", ipa: "[ˈpəʊɪt]", tr: "поэт", syn: ["поэт", "поэтесса"] },
+          { v1: "scientist", ipa: "[ˈsaɪəntɪst]", tr: "учёный", syn: ["ученый"] },
+          { v1: "singer", ipa: "[ˈsɪŋə]", tr: "певец, певица", syn: ["певец", "певица"] },
+          { v1: "hope", ipa: "[həʊp]", tr: "надежда; надеяться", syn: ["надежда", "надеяться"] },
+          { v1: "wish", ipa: "[wɪʃ]", tr: "желание; хотеть", syn: ["желание", "хотеть", "желать"] },
+          { v1: "taste", ipa: "[teɪst]", tr: "вкус; пробовать на вкус", syn: ["вкус", "пробовать", "пробовать на вкус"] },
+          { v1: "visit", ipa: "[ˈvɪzɪt]", tr: "визит; посещать", syn: ["визит", "посещать", "посещение"] }
+        ]
+      },
+      "g5_unit1_usage": {
+        title: "Особенности слов: go/take/miss/spend и many/much/few/little",
+        type: "grammar_choice",
+        rule: "1. <b>Глаголы и сочетания (упр. 48–49)</b>:<br>• <b>go</b>: <i>go abroad</i> (ехать за границу), <i>go shopping</i> (ходить за покупками), <i>go away</i> (уезжать).<br>• <b>take</b>: <i>take care of</i> (заботиться о), <i>take part in</i> (участвовать в), <i>take place</i> (происходить).<br>• <b>miss</b>: <i>miss friends/parents</i> (скучать по), <i>miss lessons/a film</i> (пропускать).<br>• <b>spend</b>: <i>spend holidays/time/money</i> (проводить каникулы/время, тратить деньги).<br>2. <b>Количество (упр. 55–57)</b>:<br>• <b>many / a few</b> (несколько) / <b>few</b> (мало) — с <b>исчисляемыми</b> во мн. ч. (<i>books, letters, museums, words</i>).<br>• <b>much / a little</b> (немного) / <b>little</b> (мало) — с <b>неисчисляемыми</b> (<i>time, money, homework, water, snow</i>).<br>• <b>a lot of</b> — со всеми в утверждениях.",
+        items: [
+          {
+            v1: "missed",
+            prompt: "Last summer my parents went abroad. I ___ my parents very much.",
+            tr: "Прошлым летом родители уехали за границу. Я очень скучал по родителям. (упр. 49)",
+            options: ["missed", "spent", "took", "went"],
+            syn: ["скучал"]
+          },
+          {
+            v1: "go",
+            prompt: "My sister Emily likes to ___ shopping and spend money.",
+            tr: "Моя сестра Эмили любит ходить за покупками и тратить деньги. (упр. 49)",
+            options: ["go", "take", "miss", "spend"],
+            syn: ["ходить"]
+          },
+          {
+            v1: "spend",
+            prompt: "My brother Fred likes to ___ the summer holidays in the country.",
+            tr: "Мой брат Фред любит проводить летние каникулы за городом. (упр. 49)",
+            options: ["spend", "take", "go", "miss"],
+            syn: ["проводить"]
+          },
+          {
+            v1: "misses",
+            prompt: "Fred lives in the country in summer, so he always ___ the summer football matches in our city.",
+            tr: "Он живёт за городом, поэтому всегда пропускает летние футбольные матчи. (упр. 49)",
+            options: ["misses", "spends", "takes", "goes"],
+            syn: ["пропускает"]
+          },
+          {
+            v1: "took",
+            prompt: "My grandpa had a nice puppy. I ___ care of it when I stayed in the country.",
+            tr: "У дедушки был милый щенок. Я заботился о нём, когда гостил за городом. (упр. 49)",
+            options: ["took", "spent", "missed", "went"],
+            syn: ["заботился"]
+          },
+          {
+            v1: "take",
+            prompt: "My dad gave me a new camera. So I can ___ a lot of pictures now.",
+            tr: "Папа подарил мне новый фотоаппарат. Теперь я могу делать много снимков. (упр. 49)",
+            options: ["take", "spend", "miss", "go"],
+            syn: ["делать", "снимать"]
+          },
+          {
+            v1: "take",
+            prompt: "Our classmates will ___ part in our school sports festival.",
+            tr: "Наши одноклассники примут участие в школьном спортивном празднике. (упр. 49)",
+            options: ["take", "go", "spend", "miss"],
+            syn: ["примут участие"]
+          },
+          {
+            v1: "take place",
+            prompt: "Where will the concert ___? — In our school hall.",
+            tr: "Где состоится (произойдёт) концерт? — В нашем школьном зале. (упр. 48)",
+            options: ["take place", "take care", "go away", "miss"],
+            syn: ["произойдет"]
+          },
+          {
+            v1: "many",
+            prompt: "Sveta has got ___ letters from Chris's classmates.",
+            tr: "У Светы много писем от одноклассников Криса. (letters — исчисляемое, упр. 56)",
+            options: ["many", "much", "a little", "little"],
+            syn: ["много"]
+          },
+          {
+            v1: "a lot of",
+            prompt: "Egor spends ___ time at his granny's dacha.",
+            tr: "Егор проводит много времени на бабушкиной даче. (time — неисчисляемое, упр. 56)",
+            options: ["a lot of", "many", "a few", "few"],
+            syn: ["много"]
+          },
+          {
+            v1: "a few",
+            prompt: "After summer holidays there are ___ changes in her classroom.",
+            tr: "После летних каникул в её классе есть несколько изменений. (changes — исчисляемое, упр. 56)",
+            options: ["a few", "much", "a little", "little"],
+            syn: ["несколько"]
+          },
+          {
+            v1: "few",
+            prompt: "There are ___ museums in Moscow she didn't visit.",
+            tr: "В Москве мало музеев, которые она не посетила. (museums — исчисляемое, упр. 56)",
+            options: ["few", "much", "a little", "little"],
+            syn: ["мало"]
+          },
+          {
+            v1: "a few",
+            prompt: "Her French is not very good. She knows only ___ French words.",
+            tr: "Её французский не очень хорош. Она знает только несколько французских слов. (words — исчисляемое, упр. 56)",
+            options: ["a few", "many", "a little", "much"],
+            syn: ["несколько"]
+          },
+          {
+            v1: "much",
+            prompt: "Ilya has ___ homework every day.",
+            tr: "У Ильи много домашней работы каждый день. (homework — неисчисляемое, упр. 56)",
+            options: ["much", "many", "a few", "few"],
+            syn: ["много"]
+          },
+          {
+            v1: "few",
+            prompt: "It's strange, but we saw ___ young people in the streets on Saturday.",
+            tr: "Странно, но в субботу мы видели мало молодых людей на улицах. (people — исчисляемое, упр. 57)",
+            options: ["few", "little", "much", "a little"],
+            syn: ["мало"]
+          },
+          {
+            v1: "little",
+            prompt: "It's a pity that we didn't have ___ time to see the town today.",
+            tr: "Жаль, что у нас было мало (недостаточно) времени осмотреть город сегодня. (time — неисчисляемое, упр. 57)",
+            options: ["little", "few", "many", "a few"],
+            syn: ["мало"]
+          },
+          {
+            v1: "a little",
+            prompt: "Can you give me ___ water, please? I'm thirsty.",
+            tr: "Не могли бы вы дать мне немного воды? Я хочу пить. (water — неисчисляемое, упр. 55)",
+            options: ["a little", "a few", "many", "few"],
+            syn: ["немного"]
+          },
+          {
+            v1: "much",
+            prompt: "How ___ money did you spend on souvenirs?",
+            tr: "Сколько денег ты потратил на сувениры? (money — неисчисляемое, упр. 55)",
+            options: ["much", "many", "few", "a few"],
+            syn: ["много", "сколько"]
+          },
+          {
+            v1: "artist",
+            prompt: "Victor Vasnetsov is a famous Russian ___. He painted «Alenushka» and «Bogatyrs».",
+            tr: "Виктор Васнецов — знаменитый русский художник. (art → artist, упр. 50–51)",
+            options: ["artist", "musician", "scientist", "poet"],
+            syn: ["художник"]
+          },
+          {
+            v1: "musician",
+            prompt: "Pyotr Tchaikovsky is a world-famous Russian ___. He created great music.",
+            tr: "Пётр Чайковский — всемирно известный русский музыкант. (music → musician, упр. 50–51)",
+            options: ["musician", "writer", "artist", "scientist"],
+            syn: ["музыкант"]
+          },
+          {
+            v1: "writer",
+            prompt: "Beatrix Potter is a famous British ___ and artist, the author of «Peter Rabbit».",
+            tr: "Беатрикс Поттер — знаменитая британская писательница и художница. (write → writer, упр. 50–51)",
+            options: ["writer", "singer", "scientist", "musician"],
+            syn: ["писатель"]
+          },
+          {
+            v1: "scientist",
+            prompt: "Mikhail Lomonosov was a great Russian ___ who studied physics, chemistry and astronomy.",
+            tr: "Михаил Ломоносов был великим русским учёным. (science → scientist, упр. 51)",
+            options: ["scientist", "poet", "singer", "artist"],
+            syn: ["ученый"]
+          }
+        ]
+      },
+
 
       "g5_word_order_aff": {
         title: "Порядок слов: утверждения",
