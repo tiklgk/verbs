@@ -189,7 +189,7 @@
       <div class="grade-card" onclick="selectGrade('5')">
         <div style="font-size:3.2rem;">🎓</div>
         <h2>5 класс</h2>
-        <p style="font-size:0.9rem; color:#666;">Неправильные глаголы, say/tell/speak и порядок слов</p>
+       <p style="font-size:0.9rem; color:#666;">Неправильные глаголы, say/tell/speak, can/could/may и порядок слов</p>
       </div>
     </div>
   </div>
@@ -1001,6 +1001,191 @@ const APP_DATA = {
           }
         ]
       },
+           "g5_modal_verbs": {
+        title: "Модальные глаголы: can, could, may",
+        type: "grammar_choice",
+        rule: "1. <b>CAN / CAN'T</b> — способность в настоящем (<i>I can swim</i>) или дружеская просьба (<i>Can I borrow your rubber?</i>).<br>2. <b>COULD / COULDN'T</b> — способность в прошлом (<i>When I was six, I couldn't read</i>) или очень вежливая просьба к другому человеку (<i>Could you close the door, please?</i>).<br>3. <b>MAY / MAY NOT</b> — официальное разрешение или вежливая личная просьба (<i>May I come in? — Yes, you may</i>).",
+        items: [
+          // --- Блок 1: Способность в настоящем (can / can't) ---
+          {
+            v1: "Can",
+            prompt: "___ you run? — Yes, I can run very fast.",
+            tr: "Ты умеешь бегать? — Да, я умею бегать очень быстро. (способность)",
+            options: ["Can", "May", "Couldn't", "May not"],
+            syn: ["умеешь"]
+          },
+          {
+            v1: "can",
+            prompt: "I ___ play tennis, but I can't ride a bike.",
+            tr: "Я умею играть в теннис, но не умею кататься на велосипеде.",
+            options: ["can", "may", "couldn't", "may not"],
+            syn: ["умею"]
+          },
+          {
+            v1: "Can",
+            prompt: "___ you speak German? — Yes, I can, I know this language very well.",
+            tr: "Ты говоришь по-немецки? — Да, я очень хорошо знаю этот язык.",
+            options: ["Can", "May", "Couldn't", "May not"],
+            syn: ["говоришь", "умеешь"]
+          },
+          {
+            v1: "can't",
+            prompt: "I'm sorry, I ___ help you with your homework right now. I'm busy.",
+            tr: "Извини, я не могу помочь тебе с домашкой прямо сейчас. Я занят.",
+            options: ["can't", "may", "couldn't", "could"],
+            syn: ["не могу"]
+          },
+
+          // --- Блок 2: Способность в прошлом (could / couldn't) ---
+          {
+            v1: "Could",
+            prompt: "___ you swim when you were six? — No, I couldn't.",
+            tr: "Ты умел плавать, когда тебе было шесть? — Нет, не умел.",
+            options: ["Could", "Can", "May", "May not"],
+            syn: ["умел"]
+          },
+          {
+            v1: "could",
+            prompt: "When I was five, I couldn't read, but I ___ ride a bike.",
+            tr: "Когда мне было пять, я не умел читать, но умел кататься на велосипеде.",
+            options: ["could", "can", "may", "can't"],
+            syn: ["умел"]
+          },
+          {
+            v1: "couldn't",
+            prompt: "Yesterday it was very dark, so I ___ see anything.",
+            tr: "Вчера было очень темно, поэтому я ничего не мог разглядеть.",
+            options: ["couldn't", "can't", "may not", "can"],
+            syn: ["не мог"]
+          },
+          {
+            v1: "could",
+            prompt: "My grandfather ___ speak three languages when he was young.",
+            tr: "Мой дедушка умел говорить на трёх языках, когда был молодым.",
+            options: ["could", "can", "may", "can't"],
+            syn: ["умел"]
+          },
+
+          // --- Блок 3: Вежливая просьба к собеседнику (Could you...) ---
+          {
+            v1: "Could",
+            prompt: "___ you open the window, please? — No, I'm afraid not. It's very cold today.",
+            tr: "Не могли бы вы открыть окно, пожалуйста? — Боюсь, что нет. Сегодня очень холодно.",
+            options: ["Could", "May", "Can't", "Couldn't"],
+            syn: ["не могли бы"]
+          },
+          {
+            v1: "Could",
+            prompt: "___ you give me a cup of tea, please? — Yes, of course. Here you are.",
+            tr: "Не могли бы вы дать мне чашку чая, пожалуйста? — Да, конечно. Вот, возьмите.",
+            options: ["Could", "May", "Can't", "Couldn't"],
+            syn: ["не могли бы"]
+          },
+          {
+            v1: "Could",
+            prompt: "___ you write me an e-mail, please? — Yes, of course. And I hope to hear from you, too.",
+            tr: "Не мог бы ты написать мне письмо, пожалуйста? — Да, конечно.",
+            options: ["Could", "May", "Can't", "May not"],
+            syn: ["не мог бы"]
+          },
+          {
+            v1: "Could",
+            prompt: "___ you close the door, please? It's noisy in the hall.",
+            tr: "Не мог бы ты закрыть дверь, пожалуйста? В коридоре шумно. (упр. 40)",
+            options: ["Could", "May", "Can't", "Couldn't"],
+            syn: ["не мог бы"]
+          },
+          {
+            v1: "Could",
+            prompt: "___ you switch off the TV, please? I'm doing my homework.",
+            tr: "Не мог бы ты выключить телевизор, пожалуйста? Я делаю уроки. (упр. 40)",
+            options: ["Could", "May", "Can't", "Couldn't"],
+            syn: ["не мог бы"]
+          },
+          {
+            v1: "Could",
+            prompt: "___ you water the flowers while I am away, please?",
+            tr: "Не мог бы ты полить цветы, пока меня не будет, пожалуйста? (упр. 40)",
+            options: ["Could", "May", "Can't", "Couldn't"],
+            syn: ["не мог бы"]
+          },
+
+          // --- Блок 4: Дружеская просьба / разрешение (Can I...) ---
+          {
+            v1: "Can",
+            prompt: "___ I borrow your textbook, please? — Here you are.",
+            tr: "Можно мне одолжить твой учебник, пожалуйста? — Вот, возьми.",
+            options: ["Can", "Couldn't", "Can't", "May not"],
+            syn: ["можно"]
+          },
+          {
+            v1: "Can",
+            prompt: "___ I go to the party? — Yes, you can. But don't stay up late.",
+            tr: "Можно мне пойти на вечеринку? — Да, можно. Только не ложись поздно.",
+            options: ["Can", "Could", "May", "Couldn't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "Can",
+            prompt: "Fred, ___ I take this pencil, please? — No, I'm afraid not. I need it to draw a picture.",
+            tr: "Фред, можно мне взять этот карандаш, пожалуйста? — Боюсь, что нет.",
+            options: ["Can", "Couldn't", "May not", "Can't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "Can",
+            prompt: "___ I borrow your rubber for a minute? I made a mistake.",
+            tr: "Можно мне одолжить твой ластик на минутку? Я сделал ошибку. (упр. 40)",
+            options: ["Can", "Couldn't", "May not", "Can't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "can",
+            prompt: "Dad, ___ I borrow your car, please? — No, I'm afraid you are not old enough.",
+            tr: "Папа, можно мне взять твою машину, пожалуйста? — Боюсь, ты ещё недостаточно взрослый.",
+            options: ["can", "can't", "couldn't", "may not"],
+            syn: ["можно"]
+          },
+
+          // --- Блок 5: Официальное разрешение / личная просьба (May I...) ---
+          {
+            v1: "May",
+            prompt: "___ I come in? — Yes, you may.",
+            tr: "Можно мне войти? — Да, можешь. (упр. 39, 40)",
+            options: ["May", "Could", "Can't", "Couldn't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "May",
+            prompt: "___ I ask you a question? — Yes, please, do.",
+            tr: "Могу я задать вам вопрос? — Да, пожалуйста.",
+            options: ["May", "Could", "Can't", "Couldn't"],
+            syn: ["могу я"]
+          },
+          {
+            v1: "May",
+            prompt: "___ I go out tonight? — Sure, but be back by 10 o'clock.",
+            tr: "Можно мне пойти погулять сегодня вечером? — Конечно, но вернись к 10 часам. (упр. 40, 41)",
+            options: ["May", "Could", "Couldn't", "Can't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "May",
+            prompt: "Excuse me, ___ I sit down here? — Yes, of course, this seat is free.",
+            tr: "Извините, можно мне здесь сесть? — Да, конечно, это место свободно. (упр. 40)",
+            options: ["May", "Could", "Can't", "Couldn't"],
+            syn: ["можно"]
+          },
+          {
+            v1: "May",
+            prompt: "___ I switch on the MP3 player? — No, I'm afraid not. Your little sister is sleeping.",
+            tr: "Можно мне включить MP3-плеер? — Боюсь, что нет. Твоя младшая сестра спит. (упр. 40)",
+            options: ["May", "Could", "Can't", "Couldn't"],
+            syn: ["можно"]
+          }
+        ]
+      },
+
       "g5_word_order_aff": {
         title: "Порядок слов: утверждения",
         type: "grammar_choice",
