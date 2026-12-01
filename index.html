@@ -536,6 +536,34 @@ const APP_DATA = {
   "4": {
     name: "4 класс",
     topics: {
+	      "g4_task_instructions": {
+        title: "Задания в учебнике (инструкции)",
+        type: "words",
+        rule: "Слова-подсказки в заданиях: <b>Listen</b> — послушай, <b>Read</b> — прочитай, <b>Look</b> — посмотри, <b>Write</b> — напиши, <b>Match</b> — соотнеси (найди пару), <b>Complete / Fill in</b> — дополни / заполни пропуски, <b>Choose</b> — выбери, <b>Correct</b> — исправь.",
+        items: [
+          { v1: "Listen and repeat", ipa: "[ˈlɪsn ənd rɪˈpiːt]", rus: "[лисн энд рипит]", tr: "Послушай и повтори", syn: ["послушай и повтори", "слушай и повторяй"] },
+          { v1: "Listen and point", ipa: "[ˈlɪsn ənd pɔɪnt]", rus: "[лисн энд пойнт]", tr: "Послушай и покажи", syn: ["послушай и покажи", "слушай и показывай"] },
+          { v1: "Listen and read", ipa: "[ˈlɪsn ənd riːd]", rus: "[лисн энд рид]", tr: "Послушай и прочитай", syn: ["послушай и прочитай", "слушай и читай"] },
+          { v1: "Look and say", ipa: "[lʊk ənd seɪ]", rus: "[лук энд сэй]", tr: "Посмотри и скажи", syn: ["посмотри и скажи", "смотри и говори"] },
+          { v1: "Read and match", ipa: "[riːd ənd mætʃ]", rus: "[рид энд мэтч]", tr: "Прочитай и соотнеси", syn: ["прочитай и соотнеси", "прочитай и соедини", "найди пару"] },
+          { v1: "Ask and answer", ipa: "[ɑːsk ənd ˈɑːnsə]", rus: "[аск энд ансэ]", tr: "Спроси и ответь", syn: ["спроси и ответь", "задай вопрос и ответь"] },
+          { v1: "Work in pairs", ipa: "[wɜːk ɪn peəz]", rus: "[уёк ин пэаз]", tr: "Работайте в парах", syn: ["работайте в парах", "работа в парах"] },
+          { v1: "Act out", ipa: "[ækt aʊt]", rus: "[экт аут]", tr: "Разыграй по ролям", syn: ["разыграй по ролям", "разыграйте диалог", "инсценируй"] },
+          { v1: "Circle", ipa: "[ˈsɜːkl]", rus: "[сёкл]", tr: "Обведи (в кружок)", syn: ["обведи", "обведи в кружок"] },
+          { v1: "Tick or cross", ipa: "[tɪk ɔː krɒs]", rus: "[тик о крос]", tr: "Отметь галочкой или крестиком", syn: ["отметь галочкой или крестиком", "поставь галочку или крестик"] },
+          { v1: "Complete the sentences", ipa: "[kəmˈpliːt ðə ˈsentənsɪz]", rus: "[комплит зэ сэнтэнсиз]", tr: "Дополни предложения", syn: ["дополни предложения", "закончи предложения"] },
+          { v1: "Fill in the gaps", ipa: "[fɪl ɪn ðə ɡæps]", rus: "[фил ин зэ гэпс]", tr: "Заполни пропуски", syn: ["заполни пропуски", "вставь пропущенные слова"] },
+          { v1: "Choose the correct word", ipa: "[tʃuːz ðə kəˈrekt wɜːd]", rus: "[чуз зэ корэкт уёд]", tr: "Выбери правильное слово", syn: ["выбери правильное слово", "выбери верное слово"] },
+          { v1: "Put the words in order", ipa: "[pʊt ðə wɜːdz ɪn ˈɔːdə]", rus: "[пут зэ уёдз ин одэ]", tr: "Расставь слова в нужном порядке", syn: ["расставь слова в нужном порядке", "составь предложение из слов"] },
+          { v1: "Answer the questions", ipa: "[ˈɑːnsə ðə ˈkwestʃənz]", rus: "[ансэ зэ куэсчэнз]", tr: "Ответь на вопросы", syn: ["ответь на вопросы", "ответьте на вопросы"] },
+          { v1: "True or False", ipa: "[truː ɔː fɔːls]", rus: "[тру о фолс]", tr: "Верно или неверно", syn: ["верно или неверно", "правда или ложь"] },
+          { v1: "Correct the mistakes", ipa: "[kəˈrekt ðə mɪˈsteɪks]", rus: "[корэкт зэ мистэйкс]", tr: "Исправь ошибки", syn: ["исправь ошибки"] },
+          { v1: "Make up sentences", ipa: "[meɪk ʌp ˈsentənsɪz]", rus: "[мэйк ап сэнтэнсиз]", tr: "Составь предложения", syn: ["составь предложения"] },
+          { v1: "Translate into Russian", ipa: "[trænsˈleɪt ˈɪntuː ˈrʌʃn]", rus: "[трэнслэйт инту рашн]", tr: "Переведи на русский язык", syn: ["переведи на русский", "переведи на русский язык"] },
+          { v1: "Guess", ipa: "[ɡes]", rus: "[гэс]", tr: "Угадай, догадайся", syn: ["угадай", "догадайся"] }
+        ]
+      },
+
       "g4_wh_words": {
         title: "Специальные вопросительные слова",
         type: "words",
@@ -938,6 +966,80 @@ const APP_DATA = {
   "5": {
     name: "5 класс",
     topics: {
+      "u1_s5_professions": {
+        title: "Unit 1. Section 5: Профессии и суффиксы (Word Focus)",
+        type: "words",
+        rule: "Профессии образуются добавлением суффиксов: <b>-er</b> (<i>dance → dancer</i>, удвоение согласной: <i>run → runner, swim → swimmer</i>), <b>-ist</b> (<i>art → artist, piano → pianist, science → scientist</i>), <b>-man</b> (<i>sport → sportsman</i>), <b>-or</b> (<i>act → actor</i>).",
+        items: [
+          { v1: "dancer", ipa: "[ˈdɑːnsə]", rus: "[дансэ]", tr: "танцор", syn: ["танцор", "танцовщица"] },
+          { v1: "jumper", ipa: "[ˈdʒʌmpə]", rus: "[джампэ]", tr: "прыгун", syn: ["прыгун"] },
+          { v1: "runner", ipa: "[ˈrʌnə]", rus: "[ранэ]", tr: "бегун", syn: ["бегун"] },
+          { v1: "player", ipa: "[ˈpleɪə]", rus: "[плэйэ]", tr: "игрок", syn: ["игрок"] },
+          { v1: "programmer", ipa: "[ˈprəʊɡræmə]", rus: "[проугрэмэ]", tr: "программист", syn: ["программист"] },
+          { v1: "swimmer", ipa: "[ˈswɪmə]", rus: "[суимэ]", tr: "пловец", syn: ["пловец", "пловчиха"] },
+          { v1: "singer", ipa: "[ˈsɪŋə]", rus: "[сингэ]", tr: "певец", syn: ["певец", "певица"] },
+          { v1: "teacher", ipa: "[ˈtiːtʃə]", rus: "[тичэ]", tr: "учитель", syn: ["учитель", "учительница"] },
+          { v1: "traveller", ipa: "[ˈtrævələ]", rus: "[трэвэлэ]", tr: "путешественник", syn: ["путешественник", "путешественница"] },
+          { v1: "writer", ipa: "[ˈraɪtə]", rus: "[райтэ]", tr: "писатель", syn: ["писатель", "писательница"] },
+          { v1: "artist", ipa: "[ˈɑːtɪst]", rus: "[атист]", tr: "художник", syn: ["художник", "художница"] },
+          { v1: "chemist", ipa: "[ˈkemɪst]", rus: "[кэмист]", tr: "химик", syn: ["химик"] },
+          { v1: "pianist", ipa: "[ˈpɪənɪst]", rus: "[пиэнист]", tr: "пианист", syn: ["пианист", "пианистка"] },
+          { v1: "scientist", ipa: "[ˈsaɪəntɪst]", rus: "[сайэнтист]", tr: "учёный", syn: ["ученый", "учёный"] },
+          { v1: "cameraman", ipa: "[ˈkæmrəmæn]", rus: "[кэмрэмэн]", tr: "оператор (кинооператор)", syn: ["оператор", "кинооператор", "фотограф"] },
+          { v1: "showman", ipa: "[ˈʃəʊmən]", rus: "[шоумэн]", tr: "шоумен, ведущий", syn: ["шоумен", "ведущий"] },
+          { v1: "sportsman", ipa: "[ˈspɔːtsmən]", rus: "[спортсмэн]", tr: "спортсмен", syn: ["спортсмен"] },
+          { v1: "actor", ipa: "[ˈæktə]", rus: "[эктэ]", tr: "актёр", syn: ["актер", "актёр"] },
+          { v1: "actress", ipa: "[ˈæktrəs]", rus: "[эктрэс]", tr: "актриса", syn: ["актриса"] },
+          { v1: "musician", ipa: "[mjuːˈzɪʃn]", rus: "[мьюзишн]", tr: "музыкант", syn: ["музыкант"] }
+        ]
+      },
+      "u1_s5_clubs_vocab": {
+        title: "Unit 1. Section 5: Клубы, хобби и слова из упражнений",
+        type: "words",
+        rule: "После глаголов <b>like / enjoy / hate</b> действие ставится с окончанием <b>-ing</b>: <i>I like dancing</i> (Я люблю танцевать), <i>We enjoy taking photos</i> (Нам нравится фотографировать), <i>They hate getting up early</i> (Они ненавидят рано вставать).",
+        items: [
+          { v1: "school", ipa: "[skuːl]", rus: "[скул]", tr: "школа", syn: ["школа"] },
+          { v1: "subject", ipa: "[ˈsʌbdʒɪkt]", rus: "[сабджикт]", tr: "школьный предмет", syn: ["предмет", "школьный предмет"] },
+          { v1: "favourite", ipa: "[ˈfeɪvərɪt]", rus: "[фэйворит]", tr: "любимый", syn: ["любимый", "любимая", "любимое"] },
+          { v1: "famous", ipa: "[ˈfeɪməs]", rus: "[фэймэс]", tr: "известный, знаменитый", syn: ["известный", "знаменитый"] },
+          { v1: "popular", ipa: "[ˈpɒpjələ]", rus: "[попьюлэ]", tr: "популярный", syn: ["популярный"] },
+          { v1: "club", ipa: "[klʌb]", rus: "[клаб]", tr: "клуб, кружок", syn: ["клуб", "кружок"] },
+          { v1: "performance", ipa: "[pəˈfɔːməns]", rus: "[пэфомэнс]", tr: "выступление, спектакль", syn: ["выступление", "спектакль", "представление"] },
+          { v1: "play", ipa: "[pleɪ]", rus: "[плэй]", tr: "пьеса; играть", syn: ["пьеса", "играть"] },
+          { v1: "concert", ipa: "[ˈkɒnsət]", rus: "[консэт]", tr: "концерт", syn: ["концерт"] },
+          { v1: "take part", ipa: "[teɪk pɑːt]", rus: "[тэйк пат]", tr: "принимать участие", syn: ["принимать участие", "участвовать"] },
+          { v1: "score goals", ipa: "[skɔː ɡəʊlz]", rus: "[ско гоулз]", tr: "забивать голы", syn: ["забивать голы", "забить гол"] },
+          { v1: "go sightseeing", ipa: "[ɡəʊ ˈsaɪtsiːɪŋ]", rus: "[гоу сайтсиинг]", tr: "осматривать достопримечательности", syn: ["осматривать достопримечательности", "смотреть достопримечательности"] },
+          { v1: "desert", ipa: "[ˈdezət]", rus: "[дэзэт]", tr: "пустыня", syn: ["пустыня"] },
+          { v1: "brave", ipa: "[breɪv]", rus: "[брэйв]", tr: "храбрый, смелый", syn: ["храбрый", "смелый"] },
+          { v1: "well-known", ipa: "[ˌwel ˈnəʊn]", rus: "[уэл ноун]", tr: "хорошо известный", syn: ["хорошо известный", "известный"] },
+          { v1: "modern", ipa: "[ˈmɒdn]", rus: "[модн]", tr: "современный", syn: ["современный"] },
+          { v1: "take photos", ipa: "[teɪk ˈfəʊtəʊz]", rus: "[тэйк фотоуз]", tr: "фотографировать", syn: ["фотографировать", "делать фото"] },
+          { v1: "get up early", ipa: "[ɡet ʌp ˈɜːli]", rus: "[гэт ап ёли]", tr: "вставать рано", syn: ["вставать рано", "рано вставать"] },
+          { v1: "get the letter", ipa: "[ɡet ðə ˈletə]", rus: "[гэт зэ лэтэ]", tr: "получить письмо", syn: ["получить письмо", "получать письмо"] },
+          { v1: "darkness", ipa: "[ˈdɑːknəs]", rus: "[дакнэс]", tr: "темнота", syn: ["темнота"] }
+        ]
+      },
+      "u1_s5_grammar": {
+        title: "Unit 1. Section 5: Грамматика (like doing и Tag-questions)",
+        type: "grammar_choice",
+        rule: "1. После <b>like / enjoy / hate</b> ставим глагол с <b>-ing</b> (<i>like dancing</i>). 2. В вопросах с «хвостиком» (<b>Tag-questions</b>): если начало утвердительное (+), хвостик отрицательный (–), и наоборот. Вспомогательный глагол берём из начала: <i>speak → don't you?</i>, <i>can't → can we?</i>, <i>will → won't they?</i>, <i>took (прошедшее) → didn't he?</i>",
+        items: [
+          { v1: "dancing", prompt: "I like ___ (dance) best of all.", tr: "Я больше всего люблю танцевать.", options: ["dancing", "dance", "to dancing", "dances"], syn: ["танцевать"] },
+          { v1: "going", prompt: "Chris likes ___ (go) sightseeing.", tr: "Крис любит осматривать достопримечательности.", options: ["going", "go", "goes", "went"], syn: ["осматривать"] },
+          { v1: "taking", prompt: "We enjoy ___ (take) photos.", tr: "Нам нравится фотографировать.", options: ["taking", "take", "takes", "took"], syn: ["фотографировать"] },
+          { v1: "singing", prompt: "Do you like ___ (sing)?", tr: "Тебе нравится петь?", options: ["singing", "sing", "sings", "sang"], syn: ["петь"] },
+          { v1: "getting up", prompt: "They hate ___ (get up) early.", tr: "Они ненавидят рано вставать.", options: ["getting up", "get up", "gets up", "got up"], syn: ["вставать"] },
+          { v1: "don't you", prompt: "You speak French, ___?", tr: "Ты говоришь по-французски, не так ли?", options: ["don't you", "do you", "aren't you", "didn't you"], syn: ["не так ли"] },
+          { v1: "can we", prompt: "We can't go sightseeing now, ___?", tr: "Мы не можем сейчас пойти на экскурсию, правда?", options: ["can we", "can't we", "do we", "are we"], syn: ["правда"] },
+          { v1: "won't he", prompt: "The sportsman will miss the match tomorrow, ___?", tr: "Спортсмен пропустит матч завтра, не так ли?", options: ["won't he", "will he", "doesn't he", "isn't he"], syn: ["не так ли"] },
+          { v1: "is she", prompt: "Alice isn't afraid of darkness, ___?", tr: "Алиса не боится темноты, правда?", options: ["is she", "isn't she", "does she", "has she"], syn: ["правда"] },
+          { v1: "didn't he", prompt: "The young singer took part in the concert, ___?", tr: "Молодой певец участвовал в концерте, не так ли?", options: ["didn't he", "did he", "wasn't he", "doesn't he"], syn: ["не так ли"] },
+          { v1: "weren't they", prompt: "They were happy to talk to the famous actor, ___?", tr: "Они были рады поговорить с известным актёром, не так ли?", options: ["weren't they", "were they", "didn't they", "aren't they"], syn: ["не так ли"] }
+        ]
+      },
+
+
       "g5_say_tell_speak": {
         title: "Глаголы говорения: say, tell, speak",
         type: "grammar_choice",
@@ -2188,13 +2290,15 @@ function checkTypeRu() {
 
   const userParts = raw.split(/[,;/—-]+/).map(s => s.trim()).filter(Boolean);
   const isOk = userParts.some(uPart => {
-    const uWords = uPart.split(/\s+/).filter(w => w.length >= 2);
+    const uWords = uPart.split(/\s+/).filter(w => w.length >= 1);
     return validPhrases.some(vPhrase => {
+      if (vPhrase.trim() === uPart) return true;
       if (vPhrase.includes(uPart) && uPart.length >= 3) return true;
-      const vWords = vPhrase.split(/[\s,;/—-]+/).filter(w => w.length >= 2);
+      const vWords = vPhrase.split(/[\s,;/—-]+/).filter(w => w.length >= 1);
       return uWords.length > 0 && uWords.every(uw => vWords.some(vw => isCloseWord(uw, vw)));
     });
   });
+
 
   handleResult(isOk, `По словарю: ${currentWord.tr}`);
 }
