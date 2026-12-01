@@ -607,10 +607,34 @@ function playSound(type) {
         osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.26);
       });
     } else if (type === "wrong") {
-      const idx = Math.floor(Math.random() * 8) + 1;
-      const audio = new Audio(`sounds/fail${idx}.mp3`);
-      audio.volume = 0.8;
-      audio.play().catch(() => {});
+      // Короткий мягкий «бульк» + весёлая голосовая реакция
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.22);
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const phrases = [
+          { text: "Фуууууу! Мимо!", pitch: 1.45, rate: 0.95 },
+          { text: "Буууууу! Не угадал!", pitch: 0.65, rate: 0.9 },
+          { text: "Ой-ой-ой, промазали!", pitch: 1.5, rate: 1.15 },
+          { text: "Упс! Вот это поворот!", pitch: 1.35, rate: 1.1 },
+          { text: "Эх, почти попал!", pitch: 0.8, rate: 1.05 },
+          { text: "Ай-яй-яй, мимо кассы!", pitch: 1.4, rate: 1.1 }
+        ];
+        const pick = phrases[Math.floor(Math.random() * phrases.length)];
+        const u = new SpeechSynthesisUtterance(pick.text);
+        u.lang = "ru-RU";
+        u.pitch = pick.pitch;
+        u.rate = pick.rate;
+        window.speechSynthesis.speak(u);
+      }
     } else if (type === "win") {
       [{ f: 523.25, t: 0, d: 0.12 }, { f: 659.25, t: 0.11, d: 0.12 }, { f: 783.99, t: 0.22, d: 0.12 }, { f: 1046.50, t: 0.33, d: 0.38 }].forEach(n => {
         const osc = audioCtx.createOscillator();
