@@ -82,6 +82,25 @@
   .progress-bar-fill { background: var(--success); height: 100%; width: 0%; transition: width 0.3s; }
   .question-title { font-size: 1.45rem; text-align: center; margin: 12px 0; color: var(--primary-dark); line-height: 1.35; }
   .ipa-sub { font-size: 1rem; color: #5D6D7E; font-weight: normal; margin-top: 4px; }
+  .rus-ipa { color: #64748B; }
+  body.hide-rus-ipa .rus-ipa { display: none !important; }
+   .rus-toggle-inline {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 4px 11px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 8px;
+    margin-top: 6px;
+    vertical-align: middle;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .rus-toggle-inline:hover { background: rgba(255, 255, 255, 0.4); }
+  .rus-toggle-inline.off { opacity: 0.6; text-decoration: line-through; }
+
   .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } }
   .opt-btn { background: #F0F8FF; border: 3px solid #B0E0E6; padding: 14px; border-radius: 16px; font-size: 1.02rem; cursor: pointer; font-weight: bold; color: var(--text); }
@@ -161,13 +180,125 @@
   .modal-body { padding: 16px; overflow-y: auto; }
 
   .hidden { display: none !important; }
+   /* === ТАМАГОЧИ (1 КЛАСС) === */
+  .pet-card {
+    background: linear-gradient(135deg, #FFFDF5 0%, #FFF3D1 100%);
+    border: 3px solid #FFD54F;
+    border-radius: 22px;
+    padding: 10px 14px;
+    margin: 8px auto 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 5px 0 rgba(255, 160, 0, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .pet-card:hover { transform: translateY(-2px); }
+
+  /* Крупное окно питомца с точными пропорциями ячеек (без торчащих ушек) */
+  .pet-pic-box {
+    width: 120px;
+    height: 106px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 3px solid #FFE082;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .pet-sprite {
+    width: 112px;
+    height: 98px;
+    background-image: url('pets/1/sheet.png');
+    background-repeat: no-repeat;
+    background-size: 412% 312%;
+    mix-blend-mode: multiply;
+    animation: petFloat 2.6s ease-in-out infinite;
+  }
+  .pet-pic-emoji { font-size: 54px; line-height: 1; animation: petFloat 2.6s ease-in-out infinite; }
+  @keyframes petFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .pet-bounce { animation: petBounce 0.55s ease !important; }
+  @keyframes petBounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: translateY(-10px) scale(1.12) rotate(-4deg); }
+    75% { transform: translateY(-4px) scale(1.06) rotate(4deg); }
+  }
+  .pet-wobble { animation: petWobble 0.45s ease !important; }
+  @keyframes petWobble { 25% { transform: translateX(-5px) rotate(-4deg); } 75% { transform: translateX(5px) rotate(4deg); } }
+
+  .pet-body { flex: 1; min-width: 0; }
+  .pet-header-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pet-title { font-weight: bold; font-size: 1.05rem; color: #E65100; }
+  .pet-badge { background: #FF8C00; color: white; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 12px; }
+  .pet-msg { font-size: 0.84rem; color: #5D4037; margin: 4px 0 8px; }
+  .pet-stats-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 8px; }
+  .pet-stat-label { font-size: 0.74rem; font-weight: bold; color: #6D4C41; display: flex; justify-content: space-between; margin-bottom: 2px; }
+  .pet-bar-bg { background: #FFE0B2; height: 8px; border-radius: 8px; overflow: hidden; }
+  .pet-bar-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; }
+
+  /* Адаптация под телефон: крупный питомец + компактный текст */
+  @media (max-width: 600px) {
+    .pet-card { padding: 8px 10px; gap: 10px; border-radius: 16px; }
+    .pet-pic-box { width: 92px; height: 82px; border-radius: 14px; border-width: 2px; }
+    .pet-sprite { width: 86px; height: 76px; }
+    .pet-title { font-size: 0.95rem; }
+    .pet-badge { font-size: 0.7rem; padding: 2px 7px; }
+    .pet-msg { font-size: 0.76rem; margin: 2px 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pet-stats-row { grid-template-columns: 1.4fr 1fr 1fr; gap: 5px; }
+    .pet-stat-label { font-size: 0.66rem; }
+    .pet-bar-bg { height: 6px; }
+  }
+
+  .pet-stages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+  .pet-stage-cell { border: 2px solid #EEE; border-radius: 14px; padding: 8px; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+  .pet-stage-cell.open { border-color: #FFB300; background: #FFFDF0; font-weight: bold; }
+  .pet-stage-cell.closed { opacity: 0.5; background: #F8FAFC; }
+
+    /* Компактный вид во время активного задания (#exercise-box), чтобы кнопка «Следующий вопрос» всегда помещалась */
+  body:has(#exercise-box:not(.hidden)) .pet-card {
+    padding: 5px 12px;
+    margin: 4px auto 8px;
+    border-radius: 14px;
+    border-width: 2px;
+    gap: 10px;
+  }
+  body:has(#exercise-box:not(.hidden)) .pet-pic-box {
+    width: 46px;
+    height: 40px;
+    border-radius: 10px;
+    border-width: 2px;
+  }
+  body:has(#exercise-box:not(.hidden)) .pet-sprite {
+    width: 44px;
+    height: 38px;
+  }
+  body:has(#exercise-box:not(.hidden)) .pet-stats-row,
+  body:has(#exercise-box:not(.hidden)) .nav-tabs {
+    display: none !important;
+  }
+  body:has(#exercise-box:not(.hidden)) .pet-msg {
+    margin: 1px 0 0;
+    font-size: 0.78rem;
+  }
+  body:has(#exercise-box:not(.hidden)) #exercise-box {
+    padding: 14px 16px;
+    margin-bottom: 8px;
+  }
+
+
 </style>
 </head>
 <body>
 
 <header>
   <h1>🚀 Тренажер английского языка</h1>
-  <div id="header-grade-btn" class="grade-badge hidden" onclick="showGradeSelect()">🎒 4 класс (сменить)</div>
+  <div>
+    <div id="header-grade-btn" class="grade-badge hidden" onclick="showGradeSelect()">🎒 4 класс (сменить)</div>
+    <button id="rus-ipa-toggle" class="rus-toggle-inline" onclick="toggleRusIpa()" title="Вкл/выкл русскую транскрипцию">[РУ]</button>
+  </div>
   <button id="sound-toggle" class="sound-toggle" onclick="toggleSound()">🔈</button>
 </header>
 
@@ -204,6 +335,32 @@
   </div>
 
   <div class="container">
+    <!-- Виджет питомца для 1 класса -->
+    <div id="pet-widget" class="pet-card hidden" onclick="openPetModal()" title="Нажми, чтобы открыть домик питомца">
+      <div class="pet-pic-box" id="pet-avatar-box"></div>
+      <div class="pet-body">
+        <div class="pet-header-row">
+          <span class="pet-title" id="pet-name-title">🦊 Рыжик</span>
+          <span class="pet-badge" id="pet-stage-badge">Стадия 1 / 12</span>
+        </div>
+        <div class="pet-msg" id="pet-speech">Привет! Решай разные задания, чтобы я рос!</div>
+        <div class="pet-stats-row">
+          <div>
+            <div class="pet-stat-label"><span>🌟 Рост (прогресс)</span><span id="pet-xp-val">0%</span></div>
+            <div class="pet-bar-bg"><div class="pet-bar-fill" id="pet-xp-fill" style="width:0%; background:linear-gradient(90deg,#FF8C00,#FF5722);"></div></div>
+          </div>
+          <div>
+            <div class="pet-stat-label"><span>🍎 Сытость</span><span id="pet-food-val">0/10</span></div>
+            <div class="pet-bar-bg"><div class="pet-bar-fill" id="pet-food-fill" style="width:0%; background:#2ECC71;"></div></div>
+          </div>
+          <div>
+            <div class="pet-stat-label"><span>🎾 Радость</span><span id="pet-joy-val">0/5</span></div>
+            <div class="pet-bar-bg"><div class="pet-bar-fill" id="pet-joy-fill" style="width:0%; background:#4ECDC4;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="tab-train">
       <div class="view-switch-wrap" id="view-switch-bar">
         <div class="view-switch-bar">
@@ -298,6 +455,24 @@
 </div>
 
 <div id="award-toast" class="award-toast"></div>
+<div id="pet-modal" class="modal-overlay hidden" onclick="if(event.target===this) closePetModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span>🏡 Домик питомца (1 класс)</span>
+      <button class="modal-close" onclick="closePetModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="pet-rename-input" placeholder="Придумай имя питомцу..." style="margin:0; padding:9px 12px; font-size:1rem;">
+        <button class="btn" style="padding:9px 14px; font-size:0.95rem;" onclick="savePetName()">Имя</button>
+      </div>
+      <div id="pet-modal-info" class="rule-box" style="margin-bottom:12px;"></div>
+      <h4 style="margin:6px 0;">Шкала эволюции (12 картинок):</h4>
+      <div id="pet-stages-list" class="pet-stages-grid"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 let soundEnabled = localStorage.getItem("en_sound_enabled") !== "false";
 let audioCtx = null;
@@ -313,6 +488,22 @@ function toggleSound() {
   updateSoundBtn();
   if (soundEnabled) playSound("correct");
 }
+let showRusIpa = localStorage.getItem("en_show_rus_ipa") !== "false";
+function updateRusIpaBtn() {
+  document.body.classList.toggle("hide-rus-ipa", !showRusIpa);
+  const btn = document.getElementById("rus-ipa-toggle");
+  if (btn) {
+    btn.classList.toggle("off", !showRusIpa);
+    btn.title = showRusIpa ? "Русская транскрипция ВКЛ (нажми, чтобы выключить)" : "Русская транскрипция ВЫКЛ (нажми, чтобы включить)";
+  }
+}
+function toggleRusIpa() {
+  showRusIpa = !showRusIpa;
+  localStorage.setItem("en_show_rus_ipa", showRusIpa);
+  updateRusIpaBtn();
+}
+updateRusIpaBtn();
+
 
 function playSound(type) {
   if (!soundEnabled) return;
@@ -1721,7 +1912,8 @@ function openRuleModal(tKey) {
     html += `<table><thead><tr><th>Слово</th>${hasIpa ? "<th>Транскрипция</th>" : ""}<th>Перевод</th><th>🔊</th></tr></thead><tbody>`;
     topic.items.forEach(item => {
       const enStr = isVerbs ? `${item.v1} — ${item.v2} — ${item.v3}` : item.v1;
-      const ipaStr = hasIpa ? `<td><small style="color:#0284C7;">${item.ipa || ""}</small> <small style="color:#64748B;">${item.rus || ""}</small></td>` : "";
+            const ipaStr = hasIpa ? `<td><small style="color:#0284C7;">${item.ipa || ""}</small> <small class="rus-ipa">${item.rus || ""}</small></td>` : "";
+
       html += `<tr><td><b>${enStr}</b></td>${ipaStr}<td>${item.tr}</td><td><button class="btn btn-sound" style="padding:4px 9px; margin:0;" onclick="speak('${enStr.replace(/'/g, "\\'")}')">🔊</button></td></tr>`;
     });
     html += `</tbody></table>`;
@@ -1745,6 +1937,8 @@ function selectGrade(g) {
   badge.innerText = (labels[g] || g + " класс") + " (сменить)";
   setTrainView("map");
   renderGamePages();
+  if (typeof renderPetWidget === "function") renderPetWidget();
+
 }
 
 function showGradeSelect() {
@@ -2131,7 +2325,8 @@ function nextQuestion() {
   const isWords = topicObj.type === "words";
   const displayEn = isWords ? currentWord.v1 : `${currentWord.v1} — ${currentWord.v2} — ${currentWord.v3}`;
   const speakEn = isWords ? currentWord.v1 : `${currentWord.v1}, ${currentWord.v2}, ${currentWord.v3}`;
-  const ipaHtml = (isWords && currentWord.ipa) ? `<div class="ipa-sub">${currentWord.ipa} ${currentWord.rus || ""}</div>` : "";
+    const rusPart = currentWord.rus ? `<span class="rus-ipa">${currentWord.rus}</span>` : "";
+  const ipaHtml = (isWords && currentWord.ipa) ? `<div class="ipa-sub">${currentWord.ipa} ${rusPart}</div>` : "";
 
   if (currentMode === "choice") {
     const allItems = topicObj.items;
@@ -2170,6 +2365,7 @@ function nextQuestion() {
   }
 }
 function handleResult(isCorrect, hintText) {
+  if (typeof onPetAnswer === "function") onPetAnswer(isCorrect, currentMode, isFinalPhase);
   const exBox = document.getElementById("exercise-box");
   exBox.classList.remove("anim-correct", "anim-wrong");
   void exBox.offsetWidth;
@@ -2454,6 +2650,8 @@ function selectPair(el, side) {
       leftEl.classList.remove("selected"); rightEl.classList.remove("selected");
       leftEl.classList.add("matched", "anim-correct"); rightEl.classList.add("matched", "anim-correct");
       matchedCount++;
+      if (typeof onPetAnswer === "function") onPetAnswer(true, "pairs", isFinalPhase);
+
       if (isFinalPhase) {
         bossHp = Math.max(0, bossHp - 1);
         renderBossArena(); triggerBossAnim("boss-hit");
@@ -2611,6 +2809,8 @@ function catchWord(btn) {
     btn.classList.add("anim-correct");
     btn.style.background = "var(--success)";
     gameScore += 10;
+    if (typeof onPetAnswer === "function") onPetAnswer(true, "game", false);
+
     if (typeof checkAchievements === "function") checkAchievements();
     const basket = document.getElementById("game-basket");
     if (basket) basket.classList.add("catch-anim");
@@ -2707,7 +2907,8 @@ function renderDict() {
       html += `<table><thead><tr><th>${isWords ? "Слово" : "Формы (V1 — V2 — V3)"}</th>${hasIpa ? "<th>Транскрипция</th>" : ""}<th>Перевод</th><th>🔊</th></tr></thead><tbody>`;
       tObj.items.forEach(item => {
         const enStr = isWords ? item.v1 : `${item.v1} — ${item.v2} — ${item.v3}`;
-        const ipaStr = hasIpa ? `<td><small style="color:#0284C7;">${item.ipa || ""}</small> <small style="color:#64748B;">${item.rus || ""}</small></td>` : "";
+        const ipaStr = hasIpa ? `<td><small style="color:#0284C7;">${item.ipa || ""}</small> <small class="rus-ipa">${item.rus || ""}</small></td>` : "";
+
         html += `<tr><td><b>${enStr}</b></td>${ipaStr}<td>${item.tr}</td><td><button class="btn btn-sound" style="padding:4px 9px; margin:0;" onclick="speak('${enStr.replace(/'/g, "\\'")}')">🔊</button></td></tr>`;
       });
       html += `</tbody></table>`;
@@ -2744,7 +2945,10 @@ function resetProgress() {
     localStorage.removeItem("en_game_best_1");
     localStorage.removeItem("en_game_best_4");
     localStorage.removeItem("en_game_best_5");
+    localStorage.removeItem("en_pet_g1_v1");
+    
     renderStats();
+ 
   }
 }
 
@@ -2764,6 +2968,199 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
+
+/* === ЛОГИКА ТАМАГОЧИ (1 КЛАСС) === */
+const PET_G1_STAGES = [
+  { name: "Таинственное лесное яйцо", emoji: "🥚" },
+  { name: "Треснувшее яйцо", emoji: "🐣" },
+  { name: "Крошечный лисёнок", emoji: "🦊" },
+  { name: "Любопытный малыш", emoji: "🦊" },
+  { name: "Лисёнок-ученик в шарфе", emoji: "🧣" },
+  { name: "Лесной следопыт с компасом", emoji: "🧭" },
+  { name: "Огненный лис", emoji: "🔥" },
+  { name: "Лис-чародей", emoji: "🪄" },
+  { name: "Золотистый лис", emoji: "✨" },
+  { name: "Звёздный лис", emoji: "🌌" },
+  { name: "Великий Хранитель Леса", emoji: "👑" },
+  { name: "Мифический Девятихвостый Лис", emoji: "🌟" }
+];
+
+function getPetG1State() {
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem("en_pet_g1_v1") || "{}"); } catch(e) {}
+  const today = new Date().toISOString().slice(0, 10);
+  if (!st.name) st.name = "Рыжик";
+  if (st.date !== today) { st.date = today; st.food = 0; st.joy = 0; }
+  if (!st.bonusXp) st.bonusXp = 0;
+  if (!st.lastStage) st.lastStage = 1;
+  return st;
+}
+function savePetG1State(st) {
+  localStorage.setItem("en_pet_g1_v1", JSON.stringify(st));
+}
+
+// Считаем реальный прогресс изучения по всем 11 блокам 1 класса (учитывает любые виды заданий!)
+function calcG1StudyProgress() {
+  const topics = APP_DATA["1"].topics;
+  const topicKeys = Object.keys(topics);
+  let totalTopicScores = 0;
+  let varietyCombos = 0;
+
+  topicKeys.forEach(tKey => {
+    const itemsCount = topics[tKey].items.length;
+    const modes = getModesForTopic(topics[tKey]);
+    let distinctTypesDone = 0;
+    let bestModeRatio = 0;
+    let secondModeRatio = 0;
+
+    // 1. Считаем прогресс по свободным тренажёрам (choice, pairs, type_ru, scramble, type_en)
+    modes.forEach(m => {
+      const md = getModeData("1", tKey, m.id);
+      const ratio = md.completed ? 1 : (md.mastered.length / itemsCount);
+      if (ratio >= 0.3) distinctTypesDone++;
+      if (ratio > bestModeRatio) { secondModeRatio = bestModeRatio; bestModeRatio = ratio; }
+      else if (ratio > secondModeRatio) { secondModeRatio = ratio; }
+    });
+
+    // 2. Считаем прогресс по Карте кампании (4 шага)
+    let campDone = 0;
+    for (let s = 0; s < 4; s++) {
+      if (getNodeStars("1", tKey, s) > 0) campDone++;
+    }
+    const campRatio = campDone / 4;
+    if (campDone >= 2) distinctTypesDone = Math.max(distinctTypesDone, 2);
+
+    // Блок считается освоенным, если сделаны хотя бы 2 вида заданий (или 2 шага карты)
+    const twoModesAvg = (bestModeRatio * 0.6 + secondModeRatio * 0.4);
+    const topicScore = Math.min(1, Math.max(twoModesAvg, campRatio));
+    totalTopicScores += topicScore;
+
+    if (distinctTypesDone >= 2) varietyCombos++;
+  });
+
+  const st = getPetG1State();
+  // Бонус за разнообразие и сложные задания ускоряет рост, но основа — 11 блоков
+  const bonusEquivalent = (varietyCombos * 0.12) + (st.bonusXp / 250);
+  const effectiveTopics = Math.min(11, totalTopicScores + bonusEquivalent);
+
+  // 1..11 стадий за 11 блоков, 12-я стадия — когда пройдено >= 10.7 блоков (или весь класс)
+  let stage = Math.min(12, Math.floor(effectiveTopics) + 1);
+  if (totalTopicScores >= 10.5) stage = 12;
+
+  const pct = Math.min(100, Math.round((effectiveTopics / 11) * 100));
+  return { stage, pct, totalTopicScores, varietyCombos };
+}
+
+function renderPetWidget(animType) {
+  const widget = document.getElementById("pet-widget");
+  if (!widget) return;
+  if (currentGrade !== "1") {
+    widget.classList.add("hidden");
+    return;
+  }
+  widget.classList.remove("hidden");
+
+  const st = getPetG1State();
+  const { stage, pct, varietyCombos } = calcG1StudyProgress();
+  const stageObj = PET_G1_STAGES[stage - 1];
+
+   const animCls = animType === "happy" ? "pet-bounce" : (animType === "sad" ? "pet-wobble" : "");
+  const col = (stage - 1) % 4;
+  const row = Math.floor((stage - 1) / 4);
+  const posX = (col / 3) * 100;
+  const posY = (row / 2) * 100;
+
+  document.getElementById("pet-avatar-box").innerHTML = `
+    <div class="pet-sprite ${animCls}" style="background-position: ${posX}% ${posY}%;"></div>
+  `;
+
+
+  document.getElementById("pet-name-title").innerText = `🦊 ${st.name}`;
+  document.getElementById("pet-stage-badge").innerText = `Стадия ${stage}/12 • ${stageObj.name}`;
+  document.getElementById("pet-xp-val").innerText = `${pct}%`;
+  document.getElementById("pet-xp-fill").style.width = pct + "%";
+
+  const foodPct = Math.min(100, Math.round((st.food / 10) * 100));
+  document.getElementById("pet-food-val").innerText = `${Math.min(10, st.food)}/10`;
+  document.getElementById("pet-food-fill").style.width = foodPct + "%";
+
+  const joyPct = Math.min(100, Math.round((st.joy / 5) * 100));
+  document.getElementById("pet-joy-val").innerText = `${Math.min(5, st.joy)}/5`;
+  document.getElementById("pet-joy-fill").style.width = joyPct + "%";
+
+  const speech = document.getElementById("pet-speech");
+  if (animType === "happy") {
+    const msgs = ["Вкуснотища! Я становлюсь сильнее! ✨", "Отлично! Попробуй ещё другой тренажёр в теме!", "Супер! Так я скоро вырасту!"];
+    speech.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+  } else if (animType === "sad") {
+    speech.innerText = "Ничего страшного! Попробуем ещё раз, у тебя получится!";
+  } else if (st.food >= 10 && st.joy >= 5) {
+    speech.innerText = `Я сыт и счастлив! Комбо разных заданий: ${varietyCombos} 🔥`;
+  } else {
+    speech.innerText = `Покорми меня ответами (${st.food}/10) и порадуй игрой или парами (${st.joy}/5)!`;
+  }
+
+  if (stage > st.lastStage) {
+    st.lastStage = stage;
+    savePetG1State(st);
+    setTimeout(() => {
+      launchBossConfetti();
+      alert(`🎉 ЭВОЛЮЦИЯ! Твой питомец ${st.name} перешёл на Стадию ${stage}: «${stageObj.name}»!`);
+    }, 250);
+  }
+}
+
+function onPetAnswer(isCorrect, modeId, isBoss) {
+  if (currentGrade !== "1") return;
+  const st = getPetG1State();
+  if (isCorrect) {
+    st.food += 1;
+    if (modeId === "pairs" || modeId === "game") {
+      st.joy += 1;
+      st.bonusXp += 3;
+    } else if (modeId === "scramble" || modeId === "type_en" || modeId === "type_ru") {
+      st.bonusXp += 5; // Сложные задания быстрее двигают эволюцию!
+    } else {
+      st.bonusXp += 2;
+    }
+    if (isBoss) st.bonusXp += 8;
+    savePetG1State(st);
+    renderPetWidget("happy");
+  } else {
+    renderPetWidget("sad");
+  }
+}
+
+function openPetModal() {
+  const st = getPetG1State();
+  const { stage, pct, varietyCombos } = calcG1StudyProgress();
+  document.getElementById("pet-rename-input").value = st.name;
+  document.getElementById("pet-modal-info").innerHTML =
+    `<b>Питомец:</b> ${st.name} (Стадия ${stage} из 12, общий прогресс ${pct}%)<br>` +
+    `<b>Комбо разнообразия:</b> ${varietyCombos} тем(ы), где ты попробовал 2+ разных вида заданий!<br>` +
+    `<small>💡 Совет: делай хотя бы 2 разных тренажёра в каждом блоке (например, «Выбери перевод» + «Найди пару» или «Собери слово»), чтобы питомец быстрее менял облик.</small>`;
+
+  document.getElementById("pet-stages-list").innerHTML = PET_G1_STAGES.map((s, i) => {
+    const num = i + 1;
+    const isOpen = num <= stage;
+    return `<div class="pet-stage-cell ${isOpen ? "open" : "closed"}">
+      <span style="font-size:22px;">${isOpen ? s.emoji : "🔒"}</span>
+      <div><div>Стадия ${num}</div><div style="font-weight:normal;">${s.name}</div></div>
+    </div>`;
+  }).join("");
+  document.getElementById("pet-modal").classList.remove("hidden");
+}
+function closePetModal() { document.getElementById("pet-modal").classList.add("hidden"); }
+function savePetName() {
+  const val = document.getElementById("pet-rename-input").value.trim();
+  if (!val) return;
+  const st = getPetG1State();
+  st.name = val;
+  savePetG1State(st);
+  renderPetWidget();
+  openPetModal();
+}
 </script>
+
 </body>
 </html>
