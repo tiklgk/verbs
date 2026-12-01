@@ -628,10 +628,9 @@ function playSound(type) {
           { text: "ужас ужас ужас!", pitch: 1.5, rate: 1.05 },
           { text: "всё не то!", pitch: 1.35, rate: 1.1 },
           { text: "мимо!", pitch: 0.65, rate: 0.88 },
-          { text: "Мои ушки завяли!", pitch: 1.6, rate: 1.05 },
+          { text: "мазила", pitch: 1.6, rate: 1.05 },
           { text: "промазах!", pitch: 1.3, rate: 1.1 },
           { text: "я так не играю!", pitch: 0.75, rate: 0.95 }
-	   { text: "мазила!", pitch: 0.75, rate: 0.95 }
         ];
         const pick = phrases[Math.floor(Math.random() * phrases.length)];
         const u = new SpeechSynthesisUtterance(pick.text);
