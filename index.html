@@ -607,38 +607,10 @@ function playSound(type) {
         osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.26);
       });
     } else if (type === "wrong") {
-      // Короткий мягкий «бульк» + весёлая голосовая реакция
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
-      gain.gain.setValueAtTime(0.15, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.22);
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const phrases = [
-          { text: "не туда нажал!", pitch: 1.4, rate: 0.95 },
-          { text: "это ты не прав!", pitch: 1.55, rate: 1.1 },
-          { text: "а вот и не угадал!", pitch: 0.7, rate: 0.92 },
-          { text: "опять не так!", pitch: 1.45, rate: 1.15 },
-          { text: "ужас ужас ужас!", pitch: 1.5, rate: 1.05 },
-          { text: "всё не то!", pitch: 1.35, rate: 1.1 },
-          { text: "мимо!", pitch: 0.65, rate: 0.88 },
-          { text: "мазила", pitch: 1.6, rate: 1.05 },
-          { text: "промазах!", pitch: 1.3, rate: 1.1 },
-          { text: "я так не играю!", pitch: 0.75, rate: 0.95 }
-        ];
-        const pick = phrases[Math.floor(Math.random() * phrases.length)];
-        const u = new SpeechSynthesisUtterance(pick.text);
-        u.lang = "ru-RU";
-        u.pitch = pick.pitch;
-        u.rate = pick.rate;
-        window.speechSynthesis.speak(u);
-      }
+      const idx = Math.floor(Math.random() * 8) + 1;
+      const audio = new Audio(`sounds/fail${idx}.mp3`);
+      audio.volume = 0.8;
+      audio.play().catch(() => {});
     } else if (type === "win") {
       [{ f: 523.25, t: 0, d: 0.12 }, { f: 659.25, t: 0.11, d: 0.12 }, { f: 783.99, t: 0.22, d: 0.12 }, { f: 1046.50, t: 0.33, d: 0.38 }].forEach(n => {
         const osc = audioCtx.createOscillator();
