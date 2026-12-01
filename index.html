@@ -504,6 +504,85 @@ function toggleRusIpa() {
 }
 updateRusIpaBtn();
 
+/* === СМЕШНЫЕ ЗВУКИ ПРИ ОШИБКЕ === */
+function playFunnyFailSound() {
+  if (typeof soundEnabled !== "undefined" && !soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const variant = Math.floor(Math.random() * 5); // Выбираем 1 из 5 звуков
+
+    if (variant === 0) {
+      // 1. Классический грустный тромбон «Уа-уа-уаааа...»
+      const notes = [311.13, 293.66, 277.18, 261.63];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now + i * 0.22);
+        if (i === 3) osc.frequency.linearRampToValueAtTime(220, now + i * 0.22 + 0.55);
+        gain.gain.setValueAtTime(0.12, now + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + (i === 3 ? 0.6 : 0.21));
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.22);
+        osc.stop(now + i * 0.22 + (i === 3 ? 0.62 : 0.22));
+      });
+    } else if (variant === 1) {
+      // 2. Мультяшное «Буууу!» (низкий гудок)
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(95, now + 0.55);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.62);
+    } else if (variant === 2) {
+      // 3. «Сдувающийся шарик» / свист вниз
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(650, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.45);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.5);
+    } else if (variant === 3) {
+      // 4. «Боинг-пружинка» (вибрирующий звук)
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(220, now);
+      lfo.frequency.setValueAtTime(18, now);
+      lfoGain.gain.setValueAtTime(45, now);
+      lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); lfo.start(now);
+      osc.stop(now + 0.52); lfo.stop(now + 0.52);
+    } else {
+      // 5. Двойной «Кря-кря» (игровой промах)
+      [0, 0.18].forEach((offset) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(190, now + offset);
+        osc.frequency.linearRampToValueAtTime(140, now + offset + 0.13);
+        gain.gain.setValueAtTime(0.09, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.15);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + offset); osc.stop(now + offset + 0.16);
+      });
+    }
+  } catch (e) {}
+}
 
 function playSound(type) {
   if (!soundEnabled) return;
@@ -528,16 +607,38 @@ function playSound(type) {
         osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.26);
       });
     } else if (type === "wrong") {
+      // Короткий мягкий «бульк» + весёлая голосовая реакция
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(175, now);
-      osc.frequency.exponentialRampToValueAtTime(105, now + 0.28);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.31);
+      osc.start(now); osc.stop(now + 0.22);
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const phrases = [
+          { text: "не туда нажал!", pitch: 1.4, rate: 0.95 },
+          { text: "это ты не прав!", pitch: 1.55, rate: 1.1 },
+          { text: "а вот и не угадал!", pitch: 0.7, rate: 0.92 },
+          { text: "опять не так!", pitch: 1.45, rate: 1.15 },
+          { text: "ужас ужас ужас!", pitch: 1.5, rate: 1.05 },
+          { text: "ну нет, все не то!", pitch: 1.35, rate: 1.1 },
+          { text: "мимо!", pitch: 0.65, rate: 0.88 },
+          { text: "Бааааа! Мои ушки завяли!", pitch: 1.6, rate: 1.05 },
+          { text: "Нееее-неееее-нееее, давай-ка подумаем ещё!", pitch: 1.3, rate: 1.1 },
+          { text: "Бууууууу... я так не играю!", pitch: 0.75, rate: 0.95 }
+        ];
+        const pick = phrases[Math.floor(Math.random() * phrases.length)];
+        const u = new SpeechSynthesisUtterance(pick.text);
+        u.lang = "ru-RU";
+        u.pitch = pick.pitch;
+        u.rate = pick.rate;
+        window.speechSynthesis.speak(u);
+      }
     } else if (type === "win") {
       [{ f: 523.25, t: 0, d: 0.12 }, { f: 659.25, t: 0.11, d: 0.12 }, { f: 783.99, t: 0.22, d: 0.12 }, { f: 1046.50, t: 0.33, d: 0.38 }].forEach(n => {
         const osc = audioCtx.createOscillator();
